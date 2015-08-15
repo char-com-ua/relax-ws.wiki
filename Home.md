@@ -16,7 +16,7 @@ http://relax-ws.googlecode.com/svn/trunk/doc/rnc.pdf
 
 Here's a quick example:
 
-```java
+```ruby
 #
 # This is "hello world" in relax-ws.
 #
