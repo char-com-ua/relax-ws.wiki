@@ -16,7 +16,7 @@ http://relax-ws.googlecode.com/svn/trunk/doc/rnc.pdf
 
 Here's a quick example:
 
-```
+```java
 #
 # This is "hello world" in relax-ws.
 #
@@ -39,7 +39,7 @@ service Hello {
 ```
 
 And here is the generated WSDL file:
-```
+```xml
 <?xml version="1.0"?>
 <definitions name="Hello"
              targetNamespace="http://code.google.com/p/relax-ws/samples/hello"
