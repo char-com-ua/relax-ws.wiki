@@ -13,8 +13,6 @@ Relax-WS aims to provide a simple, programmer-friendly syntax, without losing an
 
 Usefull documentation about relaxng compact syntax:
 
-http://relax-ws.googlecode.com/svn/trunk/doc/rnc.pdf
-
 [relax-ws/doc/rnc.pdf](../raw/master/doc/rnc.pdf)
 
 Here's a quick example:
