@@ -1,4 +1,15 @@
-### Examples: namespace
+#### rules
+
+* you can define target namespace in relax-ws file before service definition and after options
+ * `namespace "my_target_namespace"`
+* additional namespaces can be defined near `target namespace` or at the beginning of `types` section
+ * `namespace ad = "my_additional_namespace"`
+* additional namespaces could be defined at the beginning of external type definition (rnc) resources
+
+#### predefined namespace prefixes
+* `xsd` - prefix for standard xml schema datatypes 
+ * `xsd:string`, `xsd:date`, ...
+* `tns` - prefix that references target namespace of the service
 
 #### target namespace & unqualified
 
