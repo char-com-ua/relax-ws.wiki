@@ -1,3 +1,9 @@
+Options could be set with the following command at the beginning of the relax-ws file:
+
+```ruby
+set option-name = "value"
+```
+
 option | description | default value |since
 ----|----|----|----
 fully-qualified | `true`: use target namespace for all unqualified elements, `false`: keep them unqualified | true | 0.2.4
