@@ -1,5 +1,7 @@
 ### Examples: namespace
 
+#### target namespace & unqualified
+
 > the following rws (test01.rws)
 
 ```ruby
@@ -42,6 +44,8 @@ service Hello {
 ```
 > the namespace of the operation `in` and `out` messages will always be in target namespace.
 
+#### qualified elements
+
 > if you need the title and name in the target namespace
 
 > you can use prefix `tns` (test02.rws):
@@ -56,10 +60,10 @@ service Hello {
             }
 ```
 
-> or you can set option `fully-qualified = "false"` (test03.rws):
+> or you can set option `fully-qualified = "true"` (test03.rws):
 
 ```ruby
-set fully-qualified = "false"
+set fully-qualified = "true"
 ```
 
 > in both cases matched xml for the input message will be the same:
@@ -71,3 +75,69 @@ set fully-qualified = "false"
          <ns:name>Freeman</ns:name>
       </ns:greet>
 ```
+
+#### additional namespaces
+
+> you can define additional namespaces if required (test04.rws):
+
+```ruby
+set fully-qualified = "true"
+...
+namespace "http://hello/world/1"
+namespace ns2 = "http://hello/world/2"
+...
+        operation greet {
+            in {
+            	## the title. optional enumerated value
+                element title { "Mr" | "Ms" | "Mrs." | "Miss" }?,
+            	## the name
+                element ns2:name { xsd:string }
+            }
+```
+> matched xml
+
+```xml
+      <ns:greet xmlns:ns="http://hello/world/1" xmlns:ns1="http://hello/world/2">
+         <!--Optional: enumeration -->
+         <ns:title>Mr</ns:title>
+         <ns1:name>Freeman</ns1:name>
+      </ns:greet>
+```
+
+#### external types with namespaces
+
+> you can define common types and their namespaces in a separate rnc (relax-ng compact) resource
+
+_(test05.rnc)_
+```ruby
+# define namespace for rnc
+namespace ns2 = "http://hello/world/2"
+
+ExternalGreetInType =
+	## the title. optional enumerated value
+    element tns:title { "Mr" | "Ms" | "Mrs." | "Miss" }?,
+	## the name
+	element ns2:name { xsd:string }
+```
+
+_(test05.rws)_
+
+```ruby
+...
+service Hello {
+	types {
+		# let load external type definition
+		external "./samples/test05.rnc"
+	}
+	
+	port {
+		## greet operation
+		operation greet {
+			in {
+				ExternalGreetInType
+			}
+		...
+```
+
+> matched xml will be the same as before
+
