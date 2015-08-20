@@ -23,4 +23,6 @@ service Hello {
 
 ``` 
 
+#### xml-schema built-in datatypes
+http://www.w3.org/TR/xmlschema-2/#built-in-datatypes
 ![img/type-hierarchy.gif](img/type-hierarchy.gif)
