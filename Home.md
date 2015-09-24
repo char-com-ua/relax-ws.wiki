@@ -23,7 +23,7 @@ Here's a quick example:
 #
 service Hello {
 
-    port {
+    interface {
         operation SayHello {
             in {
                 element name {xsd:string}
