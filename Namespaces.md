@@ -24,7 +24,7 @@ namespace "http://hello/world/1"
 
 ## this line will appear in the documentation of the wsdl
 service Hello {
-    port {
+    interface {
     	## greet operation
         operation greet {
             in {
